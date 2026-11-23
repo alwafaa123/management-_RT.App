@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Keluarga & Akun — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="wargaSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="wargaHeader" class="app-header"></header>
+            <main class="app-content">
+                <div class="card" style="max-width: 640px;">
+                    <div class="card-header">
+                        <h2 class="card-title">Identitas Akun & Rumah Tangga (KK)</h2>
+                    </div>
+                    <div id="profileContent" style="display:flex; flex-direction:column; gap:12px; font-size:0.95rem;">
+                        Memuat profil...
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initWargaLayout } from '../../assets/js/warga/layout.js';
+        import { apiRequest } from '../../assets/js/utils/fetchClient.js';
+        import { Formatter } from '../../assets/js/utils/formatter.js';
+
+        initWargaLayout('profil', 'Profil Kepala Keluarga & Status Keanggotaan');
+
+        async function loadProfile() {
+            const res = await apiRequest('/auth/me');
+            const u = res.data;
+            const h = u.household || {};
+
+            document.getElementById('profileContent').innerHTML = `
+                <div><strong>Nama Pemegang Akun:</strong> ${Formatter.escapeHtml(u.name)}</div>
+                <div><strong>Alamat Email:</strong> ${Formatter.escapeHtml(u.email)}</div>
+                <div><strong>Nomor WhatsApp / HP:</strong> ${Formatter.escapeHtml(u.phone_number)}</div>
+                <div><strong>Status Keanggotaan Akun:</strong> ${Formatter.statusBadge(u.account_status)}</div>
+                <hr style="border:none; border-top:1px solid var(--border-color);">
+                <div><strong>Nomor Rumah RT:</strong> ${Formatter.escapeHtml(h.house_number || '-')}</div>
+                <div><strong>Catatan Blok / Gang:</strong> ${Formatter.escapeHtml(h.block_rt_note || '-')}</div>
+                <div><strong>Nama Kepala Keluarga (KK):</strong> ${Formatter.escapeHtml(h.head_of_family_name || '-')}</div>
+                <div><strong>Status Hunian:</strong> <span class="badge badge-info">${Formatter.escapeHtml(h.residence_status || '-')}</span></div>
+            `;
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

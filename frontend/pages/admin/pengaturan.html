@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Aplikasi & Rekening RT — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="adminSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="adminHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="settingAlert"></div>
+
+                <div class="card" style="max-width: 680px;">
+                    <div class="card-header">
+                        <h2 class="card-title">Identitas Lingkungan RT & Rekening Tujuan Iuran</h2>
+                    </div>
+                    <form id="settingsForm">
+                        <div id="settingsContainer">Memuat konfigurasi...</div>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 12px;">Simpan Pengaturan</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initAdminLayout } from '../../assets/js/admin/layout.js';
+        import { apiRequest } from '../../assets/js/utils/fetchClient.js';
+        import { Formatter } from '../../assets/js/utils/formatter.js';
+        import { showAlert, clearAlert } from '../../assets/js/utils/alert.js';
+
+        initAdminLayout('pengaturan', 'Pengaturan Sistem & Rekening Kas RT');
+
+        const container = document.getElementById('settingsContainer');
+        const form = document.getElementById('settingsForm');
+
+        async function loadSettings() {
+            try {
+                const res = await apiRequest('/admin/settings');
+                const items = res.data || [];
+
+                container.innerHTML = items.map(s => {
+                    const isLocked = s.setting_key === 'strict_exact_payment_amount';
+                    return `
+                        <div class="form-group">
+                            <label class="form-label">${Formatter.escapeHtml(s.description || s.setting_key)}</label>
+                            <input
+                                type="text"
+                                class="form-control setting-input"
+                                data-key="${Formatter.escapeHtml(s.setting_key)}"
+                                value="${Formatter.escapeHtml(s.setting_value || '')}"
+                                ${isLocked ? 'readonly style="background:#f1f5f9;"' : ''}
+                            >
+                            ${isLocked ? '<p class="form-hint">Dikunci oleh kebijakan bisnis MVP: Wajib Full & Exact Payment.</p>' : ''}
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                showAlert('settingAlert', err.message, 'danger');
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAlert('settingAlert');
+            const inputs = Array.from(document.querySelectorAll('.setting-input'));
+            const settings = inputs.map(inp => ({
+                setting_key: inp.dataset.key,
+                setting_value: inp.value.trim(),
+            }));
+
+            try {
+                const res = await apiRequest('/admin/settings', {
+                    method: 'PUT',
+                    body: { settings },
+                });
+                showAlert('settingAlert', res.message, 'success');
+                loadSettings();
+            } catch (err) {
+                showAlert('settingAlert', err.message, 'danger');
+            }
+        });
+
+        loadSettings();
+    </script>
+</body>
+</html>

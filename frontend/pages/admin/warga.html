@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Warga — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="adminSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="adminHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="wargaAlert"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Kepala Keluarga / Akun Warga</h2>
+                        <div class="filter-bar" style="margin-bottom: 0;">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Cari nama / nomor rumah...">
+                            <select id="statusFilter" class="form-control">
+                                <option value="">Semua Status Akun</option>
+                                <option value="pending">Menunggu Verifikasi (Pending)</option>
+                                <option value="active">Aktif</option>
+                                <option value="inactive">Nonaktif</option>
+                                <option value="rejected">Ditolak</option>
+                            </select>
+                            <button id="btnFilter" class="btn btn-primary btn-sm">Terapkan</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Rumah</th>
+                                    <th>Kepala Keluarga & Pemegang Akun</th>
+                                    <th>Kontak (Email / WA)</th>
+                                    <th>Status Hunian</th>
+                                    <th>Status Akun</th>
+                                    <th>Aksi Verifikasi / Kelola</th>
+                                </tr>
+                            </thead>
+                            <tbody id="residentsTableBody">
+                                <tr><td colspan="6">Memuat data warga...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Modal Detail Identitas Terdekripsi (Khusus Admin) -->
+                <div id="detailModal" class="modal-backdrop">
+                    <div class="modal-dialog">
+                        <div class="card-header">
+                            <h3 class="card-title">Detail Identitas Warga (Terverifikasi Admin)</h3>
+                            <button type="button" id="btnCloseModal" class="btn btn-outline btn-sm">Tutup</button>
+                        </div>
+                        <div id="detailModalContent" style="font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px;"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/admin/warga.js"></script>
+</body>
+</html>

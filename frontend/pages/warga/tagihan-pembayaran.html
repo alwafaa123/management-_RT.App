@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Iuran & Kwitansi PDF — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/warga.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="wargaSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="wargaHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="payAlert"></div>
+
+                <!-- Instruksi Rekening Tujuan Transfer Kas RT -->
+                <div class="bank-instruction-box">
+                    <div style="font-weight: 800; color: var(--primary); margin-bottom: 4px;">
+                        Instruksi Rekening Transfer Kas RT
+                    </div>
+                    <div id="bankInfoText" style="font-size: 0.95rem; font-weight: 700;">Memuat informasi rekening...</div>
+                    <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;">
+                        Penting: Pastikan nominal yang ditransfer <strong>sama persis (Full & Exact Amount)</strong> dengan nominal tagihan rumah Anda.
+                    </div>
+                </div>
+
+                <!-- Tabel Daftar Tagihan Rumah Warga -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Tagihan Iuran & Riwayat Kwitansi Rumah Saya</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>No. Tagihan & Periode</th>
+                                    <th>Jenis Iuran</th>
+                                    <th>Nominal Tagihan</th>
+                                    <th>Batas Bayar</th>
+                                    <th>Status & Riwayat Verifikasi</th>
+                                    <th>Aksi / Kwitansi PDF</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myBillsTableBody">
+                                <tr><td colspan="6">Memuat tagihan...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Modal Unggah Bukti Transfer -->
+                <div id="payModal" class="modal-backdrop">
+                    <div class="modal-dialog">
+                        <div class="card-header">
+                            <h3 class="card-title">Unggah Bukti Transfer Iuran</h3>
+                            <button type="button" id="btnClosePayModal" class="btn btn-outline btn-sm">Batal</button>
+                        </div>
+                        <form id="submitPaymentForm">
+                            <input type="hidden" id="pay_bill_id">
+                            <div class="form-group">
+                                <label class="form-label">Tagihan yang Dibayar</label>
+                                <input type="text" id="pay_bill_label" class="form-control" readonly style="background:#f1f5f9;">
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Nominal Wajib Bayar (Full Payment) *</label>
+                                    <input type="number" id="paid_amount" class="form-control" readonly style="background:#f1f5f9; font-weight:700;" required>
+                                    <p class="form-hint">Dikunci sesuai nominal tagihan (wajib bayar penuh).</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tanggal Transfer *</label>
+                                    <input type="date" id="payment_date" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Bank / E-Wallet Pengirim *</label>
+                                    <input type="text" id="payment_channel" class="form-control" placeholder="Contoh: BRI / BCA / Mandiri / GoPay" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Nama Pemilik Rekening Pengirim *</label>
+                                    <input type="text" id="sender_account_name" class="form-control" placeholder="Nama sesuai bukti transfer" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">File Foto / PDF Bukti Transfer *</label>
+                                <input type="file" id="proof_file" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+                                <p class="form-hint">Format JPG, PNG, atau PDF (Maks. 5 MB).</p>
+                            </div>
+                            <button type="submit" id="btnSubmitPay" class="btn btn-primary" style="width:100%;">
+                                Kirim Bukti Pembayaran
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/warga/pembayaran.js"></script>
+</body>
+</html>

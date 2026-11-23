@@ -1,0 +1,57 @@
+:root {
+    /* Palet Warna Neon Emerald & Dark Cyber Glass sesuai Video Referensi */
+    --primary: #00f5a0;
+    --primary-hover: #00d98b;
+    --primary-bright: #00ffcc;
+    --primary-dark: #008f5d;
+    --primary-light: rgba(0, 245, 160, 0.12);
+    --primary-border: rgba(0, 245, 160, 0.45);
+    --primary-glow: 0 0 18px rgba(0, 245, 160, 0.55), 0 0 36px rgba(0, 245, 160, 0.22);
+    --primary-glow-sm: 0 0 12px rgba(0, 245, 160, 0.4);
+
+    --secondary: #060b11;
+    --secondary-hover: #0d1622;
+
+    /* Status & Semantic Neon Colors */
+    --success: #00f5a0;
+    --success-bg: rgba(0, 245, 160, 0.14);
+    --success-text: #00f5a0;
+
+    --warning: #ffb800;
+    --warning-bg: rgba(255, 184, 0, 0.15);
+    --warning-text: #ffc933;
+
+    --danger: #ff4d6d;
+    --danger-bg: rgba(255, 77, 109, 0.16);
+    --danger-text: #ff758f;
+
+    --info: #00e5ff;
+    --info-bg: rgba(0, 229, 255, 0.14);
+    --info-text: #5ce1e6;
+
+    /* Dark Glass Surface Colors */
+    --bg-body: #05090e;
+    --bg-surface: #0b131c;
+    --bg-muted: #101c29;
+    --border-color: rgba(0, 245, 160, 0.22);
+
+    /* Typography Colors */
+    --text-main: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Layout & Spacing */
+    --sidebar-width: 268px;
+    --header-height: 68px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    /* Glowing Shadows */
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 245, 160, 0.12);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 245, 160, 0.25);
+
+    /* Font Family */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}

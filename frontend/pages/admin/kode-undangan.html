@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kode Undangan RT — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="adminSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="adminHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="codeAlert"></div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Buat Kode Undangan Registrasi Baru</h2>
+                        </div>
+                        <form id="createCodeForm">
+                            <div class="form-group">
+                                <label class="form-label">Kode Undangan (Kosongkan untuk Acak Otomatis)</label>
+                                <input type="text" id="code" class="form-control" placeholder="Contoh: RT01-WARGA-2026" style="text-transform: uppercase;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Deskripsi / Peruntukan *</label>
+                                <input type="text" id="description" class="form-control" placeholder="Contoh: Kode Registrasi Warga RT 01 Tahun 2026" required>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Batas Kuota Pakai (Opsional)</label>
+                                    <input type="number" id="max_uses" class="form-control" min="1" placeholder="Tak terbatas jika kosong">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tanggal Kedaluwarsa (Opsional)</label>
+                                    <input type="datetime-local" id="expires_at" class="form-control">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Simpan Kode Undangan</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Daftar Kode Undangan RT</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Deskripsi</th>
+                                        <th>Terpakai</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="codesTableBody">
+                                    <tr><td colspan="5">Memuat...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initAdminLayout } from '../../assets/js/admin/layout.js';
+        import { apiRequest } from '../../assets/js/utils/fetchClient.js';
+        import { Formatter } from '../../assets/js/utils/formatter.js';
+        import { showAlert, clearAlert } from '../../assets/js/utils/alert.js';
+
+        initAdminLayout('kode-undangan', 'Manajemen Kode Undangan Registrasi Warga');
+
+        const tbody = document.getElementById('codesTableBody');
+        const form = document.getElementById('createCodeForm');
+
+        async function loadCodes() {
+            try {
+                const res = await apiRequest('/admin/invitation-codes');
+                const items = res.data.data || [];
+                if (!items.length) {
+                    tbody.innerHTML = '<tr><td colspan="5">Belum ada kode undangan.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = items.map(c => `
+                    <tr>
+                        <td><strong style="color:var(--primary);">${Formatter.escapeHtml(c.code)}</strong></td>
+                        <td>${Formatter.escapeHtml(c.description || '-')}</td>
+                        <td>${c.used_count} / ${c.max_uses ?? '∞'}</td>
+                        <td>${c.is_active ? '<span class="badge badge-success">Aktif</span>' : '<span class="badge badge-danger">Nonaktif</span>'}</td>
+                        <td>
+                            <button class="btn btn-outline btn-sm" data-toggle="${c.id}">
+                                ${c.is_active ? 'Nonaktifkan' : 'Aktifkan'}
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                showAlert('codeAlert', err.message, 'danger');
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAlert('codeAlert');
+            try {
+                const payload = {
+                    code: document.getElementById('code').value.trim() || null,
+                    description: document.getElementById('description').value.trim(),
+                    max_uses: document.getElementById('max_uses').value ? Number(document.getElementById('max_uses').value) : null,
+                    expires_at: document.getElementById('expires_at').value || null,
+                };
+                const res = await apiRequest('/admin/invitation-codes', { method: 'POST', body: payload });
+                showAlert('codeAlert', res.message, 'success');
+                form.reset();
+                loadCodes();
+            } catch (err) {
+                showAlert('codeAlert', err.message, 'danger');
+            }
+        });
+
+        tbody.addEventListener('click', async (e) => {
+            const btn = e.target.closest('button[data-toggle]');
+            if (!btn) return;
+            try {
+                await apiRequest(`/admin/invitation-codes/${btn.dataset.toggle}/toggle`, { method: 'PATCH' });
+                loadCodes();
+            } catch (err) {
+                showAlert('codeAlert', err.message, 'danger');
+            }
+        });
+
+        loadCodes();
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Aspirasi & Pengaduan Warga — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/warga.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="wargaSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="wargaHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="wAspAlert"></div>
+
+                <div class="grid-2">
+                    <!-- Form Kirim Aspirasi / Saran / Pengaduan -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Kirim Aspirasi, Saran, Usulan, atau Pengaduan</h2>
+                        </div>
+                        <form id="wAspForm">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Jenis Penyampaian *</label>
+                                    <select id="submission_type" class="form-control" required>
+                                        <option value="saran">Saran</option>
+                                        <option value="aspirasi">Aspirasi</option>
+                                        <option value="usulan">Usulan</option>
+                                        <option value="pengaduan">Pengaduan</option>
+                                        <option value="kritik">Kritik Membangun</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Kategori Lingkungan *</label>
+                                    <select id="category_id" class="form-control" required></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Judul Laporan / Usulan *</label>
+                                <input type="text" id="title" class="form-control" placeholder="Contoh: Lampu Penerangan Jalan di Gang 2 Mati" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Titik Lokasi di Lingkungan RT (Opsional)</label>
+                                <input type="text" id="location_detail" class="form-control" placeholder="Contoh: Depan Rumah Blok A-05">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Deskripsi Lengkap *</label>
+                                <textarea id="description" class="form-control" rows="4" minlength="10" placeholder="Jelaskan kondisi atau usulan secara terperinci..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Unggah Foto Pendukung (Opsional)</label>
+                                <input type="file" id="photo" class="form-control" accept=".jpg,.jpeg,.png">
+                                <p class="form-hint">Identitas pelapor dan nomor rumah ditampilkan secara terbuka kepada warga RT yang terverifikasi.</p>
+                            </div>
+
+                            <button type="submit" id="btnSendAsp" class="btn btn-primary" style="width:100%;">
+                                Kirim Laporan Aspirasi
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Daftar Papan Aspirasi Warga RT -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Daftar Aspirasi Masyarakat RT</h2>
+                            <select id="filterMine" class="form-control" style="width:auto;">
+                                <option value="0">Semua Laporan Warga RT</option>
+                                <option value="1">Hanya Laporan Saya</option>
+                            </select>
+                        </div>
+                        <div id="aspirationsFeed" style="display:flex; flex-direction:column; gap:14px;">
+                            <p>Memuat daftar aspirasi...</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/warga/aspirasi.js"></script>
+</body>
+</html>

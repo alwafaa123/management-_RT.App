@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Pembayaran Iuran — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="adminSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="adminHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="verifikasiAlert"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Antrean Verifikasi Bukti Transfer Iuran Warga</h2>
+                            <p style="font-size: 0.82rem; color: var(--text-secondary);">
+                                Kebijakan MVP: Hanya setujui pembayaran yang sesuai penuh dengan nominal tagihan (Full & Exact Payment).
+                            </p>
+                        </div>
+                        <select id="statusFilter" class="form-control" style="width: auto;">
+                            <option value="">Semua Status</option>
+                            <option value="pending" selected>Menunggu Verifikasi (Pending)</option>
+                            <option value="approved">Disetujui (Approved)</option>
+                            <option value="rejected">Ditolak (Rejected)</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Tagihan & Rumah</th>
+                                    <th>Pengirim & Percobaan</th>
+                                    <th>Nominal Tagihan vs Dibayar</th>
+                                    <th>Bukti Transfer</th>
+                                    <th>Status & Verifikator</th>
+                                    <th>Tindakan Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="verifikasiTableBody">
+                                <tr><td colspan="6">Memuat daftar bukti pembayaran...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/admin/verifikasi.js"></script>
+</body>
+</html>

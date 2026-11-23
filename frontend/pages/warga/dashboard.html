@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Warga — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/warga.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="wargaSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="wargaHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="wargaDashboardAlert"></div>
+
+                <!-- Card Saldo Kas RT & Ringkasan Transparansi -->
+                <div class="grid-stats">
+                    <div class="stat-card highlight">
+                        <span class="stat-label">Total Saldo Kas RT Saat Ini</span>
+                        <span id="wStatBalance" class="stat-value">Rp 0</span>
+                        <span class="stat-sub">Terbuka bagi Warga Terverifikasi</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Pemasukan Kas RT (Bulan Ini)</span>
+                        <span id="wStatMonthIncome" class="stat-value" style="color: var(--success);">Rp 0</span>
+                        <span id="wStatTotalIncome" class="stat-sub">Total Semua: Rp 0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Pengeluaran Kas RT (Bulan Ini)</span>
+                        <span id="wStatMonthExpense" class="stat-value" style="color: var(--danger);">Rp 0</span>
+                        <span id="wStatTotalExpense" class="stat-sub">Total Semua: Rp 0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Tagihan Rumah Saya</span>
+                        <span id="wStatMyUnpaid" class="stat-value">0 Tagihan</span>
+                        <span class="stat-sub">Menunggu Pembayaran / Verifikasi</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Cepat Sesuai Mockup Proposal -->
+                <div class="quick-actions">
+                    <a href="./tagihan-pembayaran.html" class="action-tile">
+                        <span>💳 Bayar Iuran & Unduh Kwitansi</span>
+                        <span>→</span>
+                    </a>
+                    <a href="./aspirasi.html" class="action-tile">
+                        <span>📢 Lapor Aspirasi & Usulan</span>
+                        <span>→</span>
+                    </a>
+                    <a href="./transparansi-kas.html" class="action-tile">
+                        <span>📊 Lihat Laporan Bulanan RT</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Grafik Keuangan & Pengeluaran Terakhir RT -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Grafik Arus Kas Lingkungan RT</h2>
+                            <div style="display:flex; gap:10px; font-size:0.78rem;">
+                                <span style="color:var(--primary); font-weight:700;">■ Pemasukan</span>
+                                <span style="color:var(--danger); font-weight:700;">■ Pengeluaran</span>
+                            </div>
+                        </div>
+                        <div id="wMonthlyChart" class="chart-bars"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Daftar Pengeluaran Kas RT Terakhir</h2>
+                            <a href="./transparansi-kas.html" class="btn btn-outline btn-sm">Lihat Semua</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Keterangan Pengeluaran</th>
+                                        <th>Nominal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wLatestExpensesBody">
+                                    <tr><td colspan="3">Memuat...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Aduan/Aspirasi Saya & Notifikasi Penting -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Status Aspirasi & Aduan Saya</h2>
+                            <a href="./aspirasi.html" class="btn btn-outline btn-sm">Buat Laporan</a>
+                        </div>
+                        <div id="wMyAspirationsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Notifikasi Penting</h2>
+                        </div>
+                        <div id="wNotificationsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/warga/dashboard.js"></script>
+</body>
+</html>

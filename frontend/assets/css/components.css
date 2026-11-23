@@ -1,0 +1,769 @@
+/* ==========================================================================
+   1. CARDS & STAT CARDS (DARK GLASS + NEON EMERALD GLOW)
+   ========================================================================== */
+.card {
+    background: linear-gradient(145deg, rgba(14, 24, 36, 0.92) 0%, rgba(9, 16, 24, 0.96) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 24px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+    border-color: rgba(0, 245, 160, 0.45);
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0, 245, 160, 0.16);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card-title {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, rgba(14, 25, 38, 0.95) 0%, rgba(8, 15, 23, 0.98) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.65;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: var(--primary-glow-sm);
+}
+
+.stat-card.highlight {
+    background: linear-gradient(135deg, #00c47c 0%, #007a52 45%, #06281e 100%);
+    color: #ffffff;
+    border: 1.5px solid var(--primary);
+    box-shadow: var(--primary-glow);
+}
+
+.stat-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-secondary);
+}
+
+.stat-card.highlight .stat-label {
+    color: #d1fae5;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+    text-shadow: 0 0 12px rgba(0, 245, 160, 0.25);
+}
+
+.stat-card.highlight .stat-value {
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
+}
+
+.stat-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stat-card.highlight .stat-sub {
+    color: #a7f3d0;
+}
+
+/* ==========================================================================
+   2. BUTTONS (PILL NEON GLOW BUTTONS SEPERTI DI VIDEO)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    letter-spacing: 0.3px;
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #00f5a0 0%, #00c47c 50%, #009e66 100%);
+    color: #03140d;
+    border-color: #00ffcc;
+    box-shadow: 0 0 16px rgba(0, 245, 160, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(90deg, #00ffcc 0%, #00f5a0 100%);
+    color: #02100a;
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 0 26px rgba(0, 245, 160, 0.85), 0 0 45px rgba(0, 245, 160, 0.35);
+    text-shadow: none;
+}
+
+.btn-outline {
+    background: rgba(16, 28, 41, 0.75);
+    border-color: var(--primary-border);
+    color: var(--primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: rgba(0, 245, 160, 0.15);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: var(--primary-glow-sm);
+    text-shadow: none;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #00f5a0 0%, #00b87c 100%);
+    color: #03140d;
+    border-color: var(--primary);
+    box-shadow: 0 0 14px rgba(0, 245, 160, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+    color: #ffffff;
+    border-color: #ff758f;
+    box-shadow: 0 0 14px rgba(255, 77, 109, 0.35);
+}
+
+.btn-danger:hover:not(:disabled) {
+    box-shadow: 0 0 22px rgba(255, 77, 109, 0.7);
+    transform: translateY(-1px);
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   3. FORMS & INPUTS (DARK GLASS & NEON FOCUS)
+   ========================================================================== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.92rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: var(--radius-md);
+    background-color: rgba(7, 13, 20, 0.85);
+    color: #ffffff;
+    font-family: inherit;
+    transition: all 0.22s ease;
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: rgba(10, 20, 30, 0.95);
+    box-shadow: 0 0 14px rgba(0, 245, 160, 0.35);
+}
+
+select.form-control option {
+    background-color: #0b131c;
+    color: #f1f5f9;
+}
+
+.form-hint {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+/* ==========================================================================
+   4. BADGES & TABLES
+   ========================================================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border: 1px solid transparent;
+}
+
+.badge-success { background-color: var(--success-bg); color: var(--success-text); border-color: rgba(0, 245, 160, 0.4); box-shadow: 0 0 10px rgba(0, 245, 160, 0.15); }
+.badge-warning { background-color: var(--warning-bg); color: var(--warning-text); border-color: rgba(255, 184, 0, 0.4); }
+.badge-danger  { background-color: var(--danger-bg); color: var(--danger-text); border-color: rgba(255, 77, 109, 0.4); }
+.badge-info    { background-color: var(--info-bg); color: var(--info-text); border-color: rgba(0, 229, 255, 0.4); }
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 245, 160, 0.15);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.table th, .table td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: rgba(16, 28, 41, 0.9);
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0, 245, 160, 0.05);
+}
+
+/* ==========================================================================
+   5. ALERTS & MODALS
+   ========================================================================== */
+.alert {
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    animation: fadeInDown 0.25s ease;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert-success { background-color: var(--success-bg); color: var(--success-text); border-color: var(--primary); box-shadow: var(--primary-glow-sm); }
+.alert-warning { background-color: var(--warning-bg); color: var(--warning-text); border-color: var(--warning); }
+.alert-danger  { background-color: var(--danger-bg); color: var(--danger-text); border-color: var(--danger); }
+.alert-info    { background-color: var(--info-bg); color: var(--info-text); border-color: var(--info); }
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(3, 7, 12, 0.78);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 70;
+}
+
+.modal-backdrop.active {
+    display: flex;
+}
+
+.modal-dialog {
+    background: linear-gradient(145deg, #0d1722 0%, #070d14 100%);
+    border: 1.5px solid var(--primary);
+    border-radius: var(--radius-lg);
+    max-width: 540px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: var(--primary-glow), 0 25px 50px rgba(0, 0, 0, 0.85);
+    animation: fadeInDown 0.22s ease;
+}
+
+/* ==========================================================================
+   6. CYBER NEON DIAGONAL SPLIT AUTHENTICATION (PERSIS SEPERTI VIDEO_1.MP4)
+   ========================================================================== */
+.cyber-auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: radial-gradient(circle at center, #0a1f1c 0%, #04070b 70%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+.cyber-container {
+    position: relative;
+    width: 100%;
+    max-width: 880px;
+    min-height: 500px;
+    background: #0b1116;
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    box-shadow:
+        0 0 25px rgba(0, 245, 160, 0.55),
+        0 0 60px rgba(0, 245, 160, 0.2),
+        inset 0 0 20px rgba(0, 245, 160, 0.12);
+    overflow: hidden;
+    display: flex;
+}
+
+.cyber-container.register-size {
+    max-width: 980px;
+    min-height: 650px;
+}
+
+/* Panel Diagonal Hijau Menyala yang Bergerak Mulus (Sliding Wipe) */
+.cyber-diagonal-bg {
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    width: 62%;
+    background: linear-gradient(135deg, #00f5a0 0%, #00b87c 45%, #004d38 100%);
+    box-shadow: 0 0 40px rgba(0, 245, 160, 0.65);
+    z-index: 1;
+    transition: all 0.72s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+}
+
+/* Posisi Diagonal saat Login (Kanan Hijau, Kiri Form Gelap) */
+.cyber-container.mode-login .cyber-diagonal-bg {
+    right: -12%;
+    transform: skewX(-18deg);
+    border-left: 3px solid #80ffdb;
+}
+
+/* Posisi Diagonal saat Register (Kiri Hijau, Kanan Form Gelap) */
+.cyber-container.mode-register .cyber-diagonal-bg {
+    right: 50%;
+    transform: skewX(18deg);
+    border-right: 3px solid #80ffdb;
+}
+
+/* Animasi Wipe Penuh saat Pindah Halaman Login <-> Register */
+.cyber-container.wiping .cyber-diagonal-bg {
+    width: 160% !important;
+    right: -30% !important;
+    transform: skewX(0deg) !important;
+    z-index: 20;
+}
+
+.cyber-grid-content {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    width: 100%;
+    min-height: 100%;
+}
+
+.cyber-container.mode-register .cyber-grid-content {
+    grid-template-columns: 0.78fr 1.22fr;
+}
+
+.cyber-form-panel {
+    padding: 38px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(11, 17, 22, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.cyber-welcome-panel {
+    padding: 38px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.cyber-container.mode-login .cyber-welcome-panel {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.cyber-container.mode-register .cyber-welcome-panel {
+    text-align: left;
+    align-items: flex-start;
+}
+
+.cyber-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+}
+
+.cyber-welcome-heading {
+    font-size: 2.15rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.cyber-welcome-sub {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 260px;
+    line-height: 1.5;
+}
+
+/* Input Garis Bawah Menyala (Underline Input + Floating Label + Icon Kanan seperti di Video) */
+.cyber-input-box {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.cyber-input-box input,
+.cyber-input-box select {
+    width: 100%;
+    padding: 12px 34px 10px 4px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.94rem;
+    font-family: inherit;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    outline: none;
+}
+
+.cyber-input-box select option {
+    background: #0b1116;
+    color: #ffffff;
+}
+
+.cyber-input-box label {
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.65);
+    pointer-events: none;
+    transition: all 0.25s ease;
+}
+
+.cyber-input-box input:focus ~ label,
+.cyber-input-box input:not(:placeholder-shown) ~ label,
+.cyber-input-box select:focus ~ label,
+.cyber-input-box.always-float label {
+    top: -10px;
+    font-size: 0.75rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 245, 160, 0.5);
+}
+
+.cyber-input-box input:focus,
+.cyber-input-box select:focus {
+    border-bottom-color: var(--primary);
+    box-shadow: 0 4px 10px -4px rgba(0, 245, 160, 0.65);
+}
+
+.cyber-input-icon {
+    position: absolute;
+    right: 6px;
+    top: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    pointer-events: none;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.cyber-input-box input:focus ~ .cyber-input-icon {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+}
+
+.cyber-switch-text {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+}
+
+.cyber-switch-link {
+    color: var(--primary);
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: 4px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.cyber-switch-link:hover {
+    color: #80ffdb;
+    text-shadow: 0 0 12px var(--primary);
+}
+
+@media (max-width: 768px) {
+    .cyber-diagonal-bg {
+        display: none;
+    }
+    .cyber-grid-content,
+    .cyber-container.mode-register .cyber-grid-content {
+        grid-template-columns: 1fr;
+    }
+    .cyber-welcome-panel {
+        background: linear-gradient(135deg, #00c47c 0%, #006644 100%);
+        padding: 24px;
+        text-align: center !important;
+        align-items: center !important;
+        order: -1;
+    }
+    .cyber-welcome-sub {
+        max-width: 100%;
+    }
+    .cyber-form-panel {
+        padding: 28px 22px;
+    }
+}
+
+
+/* ==========================================================================
+   7. NEON GRAFFITI ORBIT BACKGROUND (RT & RW COUNTER-ROTATING RINGS)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Wet+Paint&family=Bungee+Outline&display=swap');
+
+.cyber-auth-page {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Container Orbit Melingkar di Belakang Kotak Login / Register */
+.graffiti-orbit-stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Efek Aura Kabut Hijau Neon di Pusat */
+.graffiti-orbit-stage::before {
+    content: '';
+    position: absolute;
+    width: 920px;
+    height: 920px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 245, 160, 0.16) 0%,
+        rgba(0, 255, 204, 0.08) 38%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    animation: pulseNeonAura 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseNeonAura {
+    0% { transform: scale(0.92); opacity: 0.7; }
+    100% { transform: scale(1.08); opacity: 1; }
+}
+
+/* SVG Ring Melingkar */
+.graffiti-orbit-svg {
+    position: absolute;
+    width: min(1220px, 142vw);
+    height: min(1220px, 142vw);
+    max-width: 1300px;
+    max-height: 1300px;
+    overflow: visible;
+    filter: drop-shadow(0 0 12px rgba(0, 245, 160, 0.75))
+            drop-shadow(0 0 28px rgba(0, 245, 160, 0.35));
+}
+
+/* Ring Luar (RT): Berputar Searah Jarum Jam (Clockwise) */
+.orbit-ring-cw {
+    transform-origin: 50% 50%;
+    animation: spinClockwise 34s linear infinite;
+}
+
+/* Ring Dalam (RW): Berputar Berlawanan Arah Jarum Jam (Counter-Clockwise) */
+.orbit-ring-ccw {
+    transform-origin: 50% 50%;
+    animation: spinCounterClockwise 26s linear infinite;
+}
+
+/* Ring Dekorasi Garis Putus-putus Cyber */
+.orbit-ring-dashed {
+    transform-origin: 50% 50%;
+    animation: spinClockwise 48s linear infinite;
+}
+
+@keyframes spinClockwise {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+/* Tipografi Graffiti SVG Menyala */
+.graffiti-svg-text-rt {
+    font-family: 'Permanent Marker', 'Rubik Wet Paint', cursive, sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    fill: #00f5a0;
+    stroke: #00ffcc;
+    stroke-width: 0.8px;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+}
+
+.graffiti-svg-text-rw {
+    font-family: 'Permanent Marker', 'Bungee Outline', cursive, sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    fill: transparent;
+    stroke: #00ffcc;
+    stroke-width: 1.6px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+/* Floating Graffiti Tags di Sudut Layar */
+.graffiti-corner-tag {
+    position: absolute;
+    font-family: 'Permanent Marker', cursive, sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 900;
+    color: rgba(0, 245, 160, 0.14);
+    -webkit-text-stroke: 1.5px rgba(0, 245, 160, 0.55);
+    text-shadow:
+        0 0 15px rgba(0, 245, 160, 0.65),
+        0 0 35px rgba(0, 245, 160, 0.35);
+    user-select: none;
+    letter-spacing: 3px;
+}
+
+.graffiti-corner-tag.tag-top-left {
+    top: 4%;
+    left: 4%;
+    transform: rotate(-14deg);
+    animation: floatTagLeft 5s ease-in-out infinite alternate;
+}
+
+.graffiti-corner-tag.tag-bottom-right {
+    bottom: 4%;
+    right: 4%;
+    transform: rotate(12deg);
+    animation: floatTagRight 5s ease-in-out infinite alternate;
+}
+
+.graffiti-corner-tag.tag-top-right {
+    top: 6%;
+    right: 5%;
+    font-size: clamp(1.8rem, 3.8vw, 3rem);
+    transform: rotate(15deg);
+    animation: floatTagRight 6s ease-in-out infinite alternate-reverse;
+}
+
+.graffiti-corner-tag.tag-bottom-left {
+    bottom: 6%;
+    left: 5%;
+    font-size: clamp(1.8rem, 3.8vw, 3rem);
+    transform: rotate(-12deg);
+    animation: floatTagLeft 6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatTagLeft {
+    0% { transform: rotate(-14deg) translateY(0px) scale(1); }
+    100% { transform: rotate(-10deg) translateY(-12px) scale(1.05); }
+}
+
+@keyframes floatTagRight {
+    0% { transform: rotate(12deg) translateY(0px) scale(1); }
+    100% { transform: rotate(8deg) translateY(12px) scale(1.05); }
+}
+
+/* Pastikan kotak Login/Register selalu berada di atas orbit background */
+.cyber-container,
+.cyber-auth-header {
+    position: relative;
+    z-index: 10;
+}

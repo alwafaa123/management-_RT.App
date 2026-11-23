@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Warga — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="./assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+</head>
+<body>
+    <div class="cyber-auth-page">
+    <!-- BACKGROUND ANIMASI GRAFFITI NEON MELINGKAR (RT & RW BERLAWANAN ARAH SECARA TERATUR) -->
+    <div class="graffiti-orbit-stage" aria-hidden="true">
+        <!-- Corner Street-Art Graffiti Tags -->
+        <div class="graffiti-corner-tag tag-top-left">RT // RW</div>
+        <div class="graffiti-corner-tag tag-top-right">KAS ★ RT</div>
+        <div class="graffiti-corner-tag tag-bottom-left">WARGA ★ RW</div>
+        <div class="graffiti-corner-tag tag-bottom-right">RW // RT</div>
+
+        <!-- Dual Counter-Rotating Circular Graffiti Rings Mengelilingi Box Login/Register -->
+        <svg class="graffiti-orbit-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Jalur Lingkaran Luar (Radius 455) untuk Orbit RT Searah Jarum Jam -->
+                <path id="orbitPathOuterRT" d="M 500, 500 m -455, 0 a 455,455 0 1,1 910,0 a 455,455 0 1,1 -910,0" />
+                <!-- Jalur Lingkaran Dalam (Radius 390) untuk Orbit RW Berlawanan Arah Jarum Jam -->
+                <path id="orbitPathInnerRW" d="M 500, 500 m -390, 0 a 390,390 0 1,1 780,0 a 390,390 0 1,1 -780,0" />
+            </defs>
+
+            <!-- Lingkaran Dekorasi Cyber Putus-Putus -->
+            <g class="orbit-ring-dashed">
+                <circle cx="500" cy="500" r="482" fill="none" stroke="rgba(0, 245, 160, 0.22)" stroke-width="1.5" stroke-dasharray="14 10 4 10" />
+                <circle cx="500" cy="500" r="362" fill="none" stroke="rgba(0, 255, 204, 0.18)" stroke-width="1.2" stroke-dasharray="8 14" />
+            </g>
+
+            <!-- RING 1 (LUAR): Tulisan Graffiti "RT" Berputar Searah Jarum Jam (Clockwise) -->
+            <g class="orbit-ring-cw">
+                <text class="graffiti-svg-text-rt">
+                    <textPath href="#orbitPathOuterRT" startOffset="0%">
+                        ★ RT ★ RUKUN TETANGGA ★ SILATKAS RT ★ TRANSPARANSI KAS RT ★ RT ★ RUKUN TETANGGA ★ SILATKAS RT ★
+                    </textPath>
+                </text>
+            </g>
+
+            <!-- RING 2 (DALAM): Tulisan Graffiti "RW" Berputar Berlawanan Arah (Counter-Clockwise) -->
+            <g class="orbit-ring-ccw">
+                <text class="graffiti-svg-text-rw">
+                    <textPath href="#orbitPathInnerRW" startOffset="0%">
+                        ⚡ RW ⚡ RUKUN WARGA ⚡ ASPIRASI WARGA RW ⚡ GOTONG ROYONG RT/RW ⚡ RW ⚡ RUKUN WARGA ⚡
+                    </textPath>
+                </text>
+            </g>
+        </svg>
+    </div>
+
+        <div class="cyber-auth-header" style="margin-bottom: 16px; text-align: center;">
+            <a href="./index.html" style="font-weight: 900; font-size: 1.4rem; color: var(--primary); text-shadow: 0 0 16px rgba(0,245,160,0.8); letter-spacing: 1px;">
+                ⚡ SILATKAS-RT / RW
+            </a>
+        </div>
+
+        <div id="cyberBox" class="cyber-container mode-register register-size">
+            <!-- Panel Diagonal Hijau Menyala di Sisi Kiri -->
+            <div class="cyber-diagonal-bg"></div>
+
+            <div class="cyber-grid-content">
+                <!-- Sisi Kiri: Welcome Panel Hijau Menyala -->
+                <div class="cyber-welcome-panel">
+                    <h2 class="cyber-welcome-heading">WELCOME<br>WARGA !</h2>
+                    <p class="cyber-welcome-sub">
+                        Bergabunglah bersama portal digital RT/RW menggunakan Kode Undangan dari Pengurus RT untuk akses penuh ke transparansi kas & layanan aspirasi.
+                    </p>
+                </div>
+
+                <!-- Sisi Kanan: Form Registrasi Warga -->
+                <div class="cyber-form-panel">
+                    <h1 class="cyber-title">Register</h1>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 18px;">
+                        Satu rumah memiliki satu akun utama Kepala Keluarga aktif.
+                    </p>
+
+                    <div id="registerAlert"></div>
+
+                    <form id="registerForm">
+                        <!-- Kode Undangan RT + Tombol Cek Kode -->
+                        <div style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 6px;">
+                            <div class="cyber-input-box" style="flex: 1; margin-bottom: 0;">
+                                <input type="text" id="invitation_code" placeholder=" " style="text-transform: uppercase;" required>
+                                <label for="invitation_code">Kode Undangan RT *</label>
+                                <span class="cyber-input-icon">🔑</span>
+                            </div>
+                            <button type="button" id="btnVerifyCode" class="btn btn-outline btn-sm" style="height: 38px;">
+                                Cek Kode
+                            </button>
+                        </div>
+                        <p id="codeStatusText" class="form-hint" style="margin-bottom: 16px;">
+                            Masukkan kode undangan dari Ketua RT / Bendahara.
+                        </p>
+
+                        <div class="grid-2" style="gap: 16px;">
+                            <div class="cyber-input-box">
+                                <input type="text" id="house_number" placeholder=" " required>
+                                <label for="house_number">Nomor Rumah (Misal: A-01) *</label>
+                                <span class="cyber-input-icon">🏠</span>
+                            </div>
+                            <div class="cyber-input-box always-float">
+                                <select id="residence_status" required>
+                                    <option value="tetap">Warga Tetap</option>
+                                    <option value="kontrak">Warga Kontrak / Kos</option>
+                                </select>
+                                <label for="residence_status">Status Hunian *</label>
+                            </div>
+                        </div>
+
+                        <div class="cyber-input-box">
+                            <input type="text" id="block_rt_note" placeholder=" ">
+                            <label for="block_rt_note">Catatan Gang / Patokan Lokasi (Opsional)</label>
+                            <span class="cyber-input-icon">📍</span>
+                        </div>
+
+                        <div class="grid-2" style="gap: 16px;">
+                            <div class="cyber-input-box">
+                                <input type="text" id="head_of_family_name" placeholder=" " required>
+                                <label for="head_of_family_name">Nama Kepala Keluarga (KK) *</label>
+                                <span class="cyber-input-icon">👨‍👩‍👧</span>
+                            </div>
+                            <div class="cyber-input-box">
+                                <input type="text" id="name" placeholder=" " required>
+                                <label for="name">Nama Pemegang Akun *</label>
+                                <span class="cyber-input-icon">👤</span>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="gap: 16px;">
+                            <div class="cyber-input-box">
+                                <input type="text" id="kk_number" pattern="\d{16}" maxlength="16" placeholder=" " required>
+                                <label for="kk_number">Nomor KK (16 Digit) *</label>
+                                <span class="cyber-input-icon">🪪</span>
+                            </div>
+                            <div class="cyber-input-box">
+                                <input type="text" id="nik_head" pattern="\d{16}" maxlength="16" placeholder=" " required>
+                                <label for="nik_head">NIK Kepala Keluarga (16 Digit) *</label>
+                                <span class="cyber-input-icon">🛡️</span>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="gap: 16px;">
+                            <div class="cyber-input-box">
+                                <input type="email" id="email" placeholder=" " required>
+                                <label for="email">Alamat Email *</label>
+                                <span class="cyber-input-icon">✉️</span>
+                            </div>
+                            <div class="cyber-input-box">
+                                <input type="text" id="phone_number" placeholder=" " required>
+                                <label for="phone_number">Nomor WhatsApp / HP *</label>
+                                <span class="cyber-input-icon">📱</span>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="gap: 16px;">
+                            <div class="cyber-input-box">
+                                <input type="password" id="password" minlength="8" placeholder=" " required>
+                                <label for="password">Password (Min. 8 Karakter) *</label>
+                                <span class="cyber-input-icon">🔒</span>
+                            </div>
+                            <div class="cyber-input-box">
+                                <input type="password" id="password_confirmation" minlength="8" placeholder=" " required>
+                                <label for="password_confirmation">Konfirmasi Password *</label>
+                                <span class="cyber-input-icon">🔒</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btnRegister" class="btn btn-primary" style="width: 100%; margin-top: 6px; padding: 12px;">
+                            Register
+                        </button>
+                    </form>
+
+                    <div class="cyber-switch-text">
+                        Sudah punya akun yang disetujui?
+                        <a href="./login.html" id="linkToLogin" class="cyber-switch-link">Sign In / Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { apiRequest } from './assets/js/utils/fetchClient.js';
+        import { showAlert, clearAlert } from './assets/js/utils/alert.js';
+
+        // Efek Animasi Diagonal Wipe saat kembali ke halaman Login
+        const cyberBox = document.getElementById('cyberBox');
+        document.getElementById('linkToLogin')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            cyberBox.classList.add('wiping');
+            setTimeout(() => {
+                window.location.href = './login.html';
+            }, 420);
+        });
+
+        const btnVerifyCode = document.getElementById('btnVerifyCode');
+        const codeStatusText = document.getElementById('codeStatusText');
+        const houseInput = document.getElementById('house_number');
+        const headNameInput = document.getElementById('head_of_family_name');
+
+        btnVerifyCode.addEventListener('click', async () => {
+            const code = document.getElementById('invitation_code').value.trim();
+            if (!code) return;
+
+            btnVerifyCode.disabled = true;
+            codeStatusText.textContent = 'Memeriksa kode undangan...';
+
+            try {
+                const res = await apiRequest('/auth/verify-invitation', {
+                    method: 'POST',
+                    body: { code },
+                });
+                codeStatusText.style.color = 'var(--primary)';
+                codeStatusText.textContent = `✓ Kode valid: ${res.data.description || 'Undangan Warga RT'}`;
+
+                if (res.data.locked_household) {
+                    houseInput.value = res.data.locked_household.house_number;
+                    houseInput.readOnly = true;
+                    headNameInput.value = res.data.locked_household.head_of_family_name || '';
+                } else {
+                    houseInput.readOnly = false;
+                }
+            } catch (err) {
+                codeStatusText.style.color = 'var(--danger-text)';
+                codeStatusText.textContent = `✗ ${err.message}`;
+            } finally {
+                btnVerifyCode.disabled = false;
+            }
+        });
+
+        const form = document.getElementById('registerForm');
+        const btnRegister = document.getElementById('btnRegister');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAlert('registerAlert');
+            btnRegister.disabled = true;
+            btnRegister.textContent = 'Mengirim Pendaftaran...';
+
+            try {
+                const payload = {
+                    invitation_code: document.getElementById('invitation_code').value.trim(),
+                    house_number: houseInput.value.trim(),
+                    residence_status: document.getElementById('residence_status').value,
+                    block_rt_note: document.getElementById('block_rt_note').value.trim(),
+                    head_of_family_name: headNameInput.value.trim(),
+                    name: document.getElementById('name').value.trim(),
+                    kk_number: document.getElementById('kk_number').value.trim(),
+                    nik_head: document.getElementById('nik_head').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone_number: document.getElementById('phone_number').value.trim(),
+                    password: document.getElementById('password').value,
+                    password_confirmation: document.getElementById('password_confirmation').value,
+                };
+
+                const res = await apiRequest('/auth/register', {
+                    method: 'POST',
+                    body: payload,
+                });
+
+                showAlert('registerAlert', res.message, 'success');
+                form.reset();
+                houseInput.readOnly = false;
+            } catch (err) {
+                showAlert('registerAlert', err.message, 'danger');
+            } finally {
+                btnRegister.disabled = false;
+                btnRegister.textContent = 'Register';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Aspirasi Masyarakat — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="adminSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="adminHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="aspirasiAlert"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Laporan Aspirasi, Saran & Pengaduan Warga</h2>
+                        <select id="aspStatusFilter" class="form-control" style="width: auto;">
+                            <option value="">Semua Status</option>
+                            <option value="diajukan">Diajukan</option>
+                            <option value="diproses">Diproses</option>
+                            <option value="selesai">Selesai</option>
+                            <option value="ditolak">Ditolak</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Tiket & Waktu</th>
+                                    <th>Pelapor & Rumah</th>
+                                    <th>Kategori & Laporan</th>
+                                    <th>Foto</th>
+                                    <th>Status & Tanggapan</th>
+                                    <th>Tindak Lanjut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="aspirationsTableBody">
+                                <tr><td colspan="6">Memuat aspirasi warga...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Modal Update Status & Tanggapan Admin -->
+                <div id="aspModal" class="modal-backdrop">
+                    <div class="modal-dialog">
+                        <div class="card-header">
+                            <h3 class="card-title">Tindak Lanjuti Laporan Aspirasi</h3>
+                            <button type="button" id="btnCloseAspModal" class="btn btn-outline btn-sm">Tutup</button>
+                        </div>
+                        <form id="aspUpdateForm">
+                            <input type="hidden" id="asp_id">
+                            <div class="form-group">
+                                <label class="form-label">Ubah Status Penanganan *</label>
+                                <select id="asp_status" class="form-control" required>
+                                    <option value="diproses">Diproses</option>
+                                    <option value="selesai">Selesai</option>
+                                    <option value="ditolak">Ditolak (Wajib Alasan Jelas)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tanggapan Resmi Pengurus RT / Alasan Penolakan *</label>
+                                <textarea id="asp_response" class="form-control" rows="4" minlength="5" placeholder="Tuliskan tindakan atau tanggapan pengurus RT..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Simpan Perubahan Status</button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/admin/aspirasi.js"></script>
+</body>
+</html>

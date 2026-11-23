@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk (Login) — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="./assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+</head>
+<body>
+    <div class="cyber-auth-page">
+    <!-- BACKGROUND ANIMASI GRAFFITI NEON MELINGKAR (RT & RW BERLAWANAN ARAH SECARA TERATUR) -->
+    <div class="graffiti-orbit-stage" aria-hidden="true">
+        <!-- Corner Street-Art Graffiti Tags -->
+        <div class="graffiti-corner-tag tag-top-left">RT // RW</div>
+        <div class="graffiti-corner-tag tag-top-right">KAS ★ RT</div>
+        <div class="graffiti-corner-tag tag-bottom-left">WARGA ★ RW</div>
+        <div class="graffiti-corner-tag tag-bottom-right">RW // RT</div>
+
+        <!-- Dual Counter-Rotating Circular Graffiti Rings Mengelilingi Box Login/Register -->
+        <svg class="graffiti-orbit-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Jalur Lingkaran Luar (Radius 455) untuk Orbit RT Searah Jarum Jam -->
+                <path id="orbitPathOuterRT" d="M 500, 500 m -455, 0 a 455,455 0 1,1 910,0 a 455,455 0 1,1 -910,0" />
+                <!-- Jalur Lingkaran Dalam (Radius 390) untuk Orbit RW Berlawanan Arah Jarum Jam -->
+                <path id="orbitPathInnerRW" d="M 500, 500 m -390, 0 a 390,390 0 1,1 780,0 a 390,390 0 1,1 -780,0" />
+            </defs>
+
+            <!-- Lingkaran Dekorasi Cyber Putus-Putus -->
+            <g class="orbit-ring-dashed">
+                <circle cx="500" cy="500" r="482" fill="none" stroke="rgba(0, 245, 160, 0.22)" stroke-width="1.5" stroke-dasharray="14 10 4 10" />
+                <circle cx="500" cy="500" r="362" fill="none" stroke="rgba(0, 255, 204, 0.18)" stroke-width="1.2" stroke-dasharray="8 14" />
+            </g>
+
+            <!-- RING 1 (LUAR): Tulisan Graffiti "RT" Berputar Searah Jarum Jam (Clockwise) -->
+            <g class="orbit-ring-cw">
+                <text class="graffiti-svg-text-rt">
+                    <textPath href="#orbitPathOuterRT" startOffset="0%">
+                        ★ RT ★ RUKUN TETANGGA ★ SILATKAS RT ★ TRANSPARANSI KAS RT ★ RT ★ RUKUN TETANGGA ★ SILATKAS RT ★
+                    </textPath>
+                </text>
+            </g>
+
+            <!-- RING 2 (DALAM): Tulisan Graffiti "RW" Berputar Berlawanan Arah (Counter-Clockwise) -->
+            <g class="orbit-ring-ccw">
+                <text class="graffiti-svg-text-rw">
+                    <textPath href="#orbitPathInnerRW" startOffset="0%">
+                        ⚡ RW ⚡ RUKUN WARGA ⚡ ASPIRASI WARGA RW ⚡ GOTONG ROYONG RT/RW ⚡ RW ⚡ RUKUN WARGA ⚡
+                    </textPath>
+                </text>
+            </g>
+        </svg>
+    </div>
+
+        <div class="cyber-auth-header" style="margin-bottom: 18px; text-align: center;">
+            <a href="./index.html" style="font-weight: 900; font-size: 1.4rem; color: var(--primary); text-shadow: 0 0 16px rgba(0,245,160,0.8); letter-spacing: 1px;">
+                ⚡ SILATKAS-RT / RW
+            </a>
+        </div>
+
+        <div id="cyberBox" class="cyber-container mode-login">
+            <!-- Panel Diagonal Hijau Menyala -->
+            <div class="cyber-diagonal-bg"></div>
+
+            <div class="cyber-grid-content">
+                <!-- Sisi Kiri: Form Login Gelap dengan Input Garis Bawah Menyala -->
+                <div class="cyber-form-panel">
+                    <h1 class="cyber-title">Login</h1>
+                    <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 24px;">
+                        Portal Pengurus RT/RW (Admin) & Warga Terverifikasi
+                    </p>
+
+                    <div id="loginAlert"></div>
+
+                    <form id="loginForm" autocomplete="on">
+                        <div class="cyber-input-box">
+                            <input type="email" id="email" placeholder=" " required>
+                            <label for="email">Alamat Email</label>
+                            <span class="cyber-input-icon">👤</span>
+                        </div>
+
+                        <div class="cyber-input-box">
+                            <input type="password" id="password" placeholder=" " required>
+                            <label for="password">Password</label>
+                            <span class="cyber-input-icon">🔒</span>
+                        </div>
+
+                        <button type="submit" id="btnSubmit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 12px;">
+                            Login
+                        </button>
+                    </form>
+
+                    <div class="cyber-switch-text">
+                        Belum punya akun kepala keluarga?
+                        <a href="./register.html" id="linkToRegister" class="cyber-switch-link">Sign Up / Daftar</a>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Panel Sambutan Hijau Menyala -->
+                <div class="cyber-welcome-panel">
+                    <h2 class="cyber-welcome-heading">WELCOME<br>BACK !</h2>
+                    <p class="cyber-welcome-sub">
+                        Masukkan email dan kata sandi Anda untuk mengakses dashboard transparansi kas & layanan aspirasi RT/RW.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { apiRequest } from './assets/js/utils/fetchClient.js';
+        import { Auth } from './assets/js/utils/auth.js';
+        import { showAlert, clearAlert } from './assets/js/utils/alert.js';
+
+        // Efek Animasi Diagonal Wipe saat berpindah ke halaman Register
+        const cyberBox = document.getElementById('cyberBox');
+        document.getElementById('linkToRegister')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            cyberBox.classList.add('wiping');
+            setTimeout(() => {
+                window.location.href = './register.html';
+            }, 420);
+        });
+
+        const form = document.getElementById('loginForm');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAlert('loginAlert');
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Memverifikasi...';
+
+            try {
+                const res = await apiRequest('/auth/login', {
+                    method: 'POST',
+                    body: {
+                        email: document.getElementById('email').value.trim(),
+                        password: document.getElementById('password').value,
+                        device_name: 'web-client',
+                    },
+                });
+
+                const { token, user } = res.data;
+                Auth.saveSession(token, user);
+
+                cyberBox.classList.add('wiping');
+                setTimeout(() => {
+                    if (user.role === 'admin') {
+                        window.location.href = './pages/admin/dashboard.html';
+                    } else {
+                        window.location.href = './pages/warga/dashboard.html';
+                    }
+                }, 320);
+            } catch (err) {
+                showAlert('loginAlert', err.message, 'danger');
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Login';
+            }
+        });
+    </script>
+</body>
+</html>

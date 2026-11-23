@@ -1,0 +1,56 @@
+/* Warga Portal Specific Mobile-First Styles (Neon Emerald Edition) */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.action-tile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: linear-gradient(145deg, rgba(14, 25, 38, 0.92) 0%, rgba(8, 15, 23, 0.96) 100%);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.22s ease;
+}
+
+.action-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: var(--primary-glow-sm);
+    color: var(--primary);
+    text-shadow: none;
+}
+
+.bank-instruction-box {
+    background: linear-gradient(135deg, rgba(0, 245, 160, 0.14) 0%, rgba(0, 184, 124, 0.06) 100%);
+    border: 1px solid var(--primary);
+    box-shadow: var(--primary-glow-sm);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 2px solid var(--primary);
+    padding-left: 14px;
+    margin-top: 10px;
+}
+
+.timeline-item {
+    font-size: 0.84rem;
+    background: rgba(16, 28, 41, 0.85);
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+}

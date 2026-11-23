@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Buku Kas RT — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="adminSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="adminHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="kasAlert"></div>
+
+                <div class="grid-stats" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                    <div class="stat-card highlight">
+                        <span class="stat-label">Saldo Kas Saat Ini</span>
+                        <span id="kasCurrentBalance" class="stat-value">Rp 0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Pemasukan Sah</span>
+                        <span id="kasTotalIncome" class="stat-value" style="color: var(--success);">Rp 0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Pengeluaran Sah</span>
+                        <span id="kasTotalExpense" class="stat-value" style="color: var(--danger);">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Form Input Transaksi Kas Manual -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Catat Transaksi Kas (Masuk / Keluar)</h2>
+                        </div>
+                        <div class="alert alert-info" style="font-size: 0.82rem;">
+                            <strong>Anti-Double Counting:</strong> Pembayaran iuran warga yang disetujui otomatis masuk ke Buku Kas. Form ini khusus untuk <strong>Pengeluaran Kas RT (Wajib Foto Nota)</strong> atau <strong>Pemasukan Non-Iuran</strong> (Donasi/Bantuan Desa).
+                        </div>
+                        <form id="cashForm">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Jenis Transaksi *</label>
+                                    <select id="transaction_type" class="form-control" required>
+                                        <option value="expense">Pengeluaran Kas (Wajib Nota)</option>
+                                        <option value="income">Pemasukan Manual (Non-Iuran)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Kategori Kas *</label>
+                                    <select id="category_id" class="form-control" required></select>
+                                </div>
+                            </div>
+
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Tanggal Transaksi *</label>
+                                    <input type="date" id="transaction_date" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Nominal (Rp) *</label>
+                                    <input type="number" id="amount" class="form-control" min="100" placeholder="Contoh: 150000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Judul Transaksi *</label>
+                                <input type="text" id="title" class="form-control" placeholder="Contoh: Beli Lampu Jalan Gang Melati" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Rincian Keterangan</label>
+                                <textarea id="description" class="form-control" rows="2" placeholder="Keterangan tambahan..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label id="attachmentLabel" class="form-label">Unggah Foto Nota / Struk Bukti (WAJIB untuk Pengeluaran) *</label>
+                                <input type="file" id="attachment" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+                                <p class="form-hint">Format JPG, PNG, atau PDF (Maks. 5 MB).</p>
+                            </div>
+
+                            <button type="submit" id="btnSaveCash" class="btn btn-primary" style="width: 100%;">
+                                Simpan Transaksi Kas
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tabel Riwayat Buku Kas -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Riwayat Transaksi Buku Kas</h2>
+                            <select id="filterType" class="form-control" style="width: auto;">
+                                <option value="">Semua Arus Kas</option>
+                                <option value="income">Pemasukan</option>
+                                <option value="expense">Pengeluaran</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal & Ref</th>
+                                        <th>Uraian & Sumber</th>
+                                        <th>Nominal</th>
+                                        <th>Bukti / Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cashTableBody">
+                                    <tr><td colspan="4">Memuat buku kas...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/admin/kas.js"></script>
+</body>
+</html>

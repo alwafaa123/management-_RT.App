@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin — SILATKAS-RT</title>
+    <link rel="icon" type="image/jpeg" href="../../assets/img/logo-rt.jpeg">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="adminSidebar" class="app-sidebar"></aside>
+        <div class="app-main">
+            <header id="adminHeader" class="app-header"></header>
+            <main class="app-content">
+                <div id="dashboardAlert"></div>
+
+                <!-- Baris 1: Ringkasan Saldo & Arus Kas -->
+                <div class="grid-stats">
+                    <div class="stat-card highlight">
+                        <span class="stat-label">Total Saldo Kas Saat Ini</span>
+                        <span id="statCurrentBalance" class="stat-value">Rp 0</span>
+                        <span class="stat-sub">Saldo Kas Sah (Posted)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Pemasukan</span>
+                        <span id="statTotalIncome" class="stat-value" style="color: var(--success);">Rp 0</span>
+                        <span id="statMonthIncome" class="stat-sub">Bulan Ini: Rp 0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Pengeluaran</span>
+                        <span id="statTotalExpense" class="stat-value" style="color: var(--danger);">Rp 0</span>
+                        <span id="statMonthExpense" class="stat-sub">Bulan Ini: Rp 0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Warga Terdaftar (Aktif)</span>
+                        <span id="statActiveResidents" class="stat-value">0 KK</span>
+                        <span id="statPendingResidents" class="stat-sub">0 Pendaftaran Menunggu</span>
+                    </div>
+                </div>
+
+                <!-- Baris 2: Indikator Tindakan Penting Admin -->
+                <div class="grid-stats" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                    <div class="card" style="margin-bottom: 0; border-left: 4px solid var(--warning);">
+                        <div class="stat-label">Pembayaran Menunggu Verifikasi</div>
+                        <div id="statPendingPayments" class="stat-value" style="margin: 6px 0;">0 Bukti</div>
+                        <a href="./verifikasi-pembayaran.html" class="btn btn-outline btn-sm">Periksa Bukti Transfer →</a>
+                    </div>
+                    <div class="card" style="margin-bottom: 0; border-left: 4px solid var(--danger);">
+                        <div class="stat-label">Tagihan Belum Dibayar / Tunggakan</div>
+                        <div id="statUnpaidBills" class="stat-value" style="margin: 6px 0;">0 Tagihan</div>
+                        <div id="statUnpaidAmount" class="stat-sub" style="margin-bottom: 8px;">Total: Rp 0</div>
+                        <a href="./iuran.html" class="btn btn-outline btn-sm">Lihat Daftar Tagihan →</a>
+                    </div>
+                    <div class="card" style="margin-bottom: 0; border-left: 4px solid var(--info);">
+                        <div class="stat-label">Aspirasi Belum Ditangani</div>
+                        <div id="statUnhandledAspirations" class="stat-value" style="margin: 6px 0;">0 Laporan</div>
+                        <a href="./aspirasi.html" class="btn btn-outline btn-sm">Tindak Lanjuti Aspirasi →</a>
+                    </div>
+                </div>
+
+                <!-- Baris 3: Grafik Bulanan & Notifikasi Aktivitas -->
+                <div class="grid-2" style="margin-top: 24px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Grafik Pemasukan vs Pengeluaran Bulanan</h2>
+                            <div style="display: flex; gap: 12px; font-size: 0.8rem;">
+                                <span style="color: var(--primary); font-weight: 700;">■ Pemasukan</span>
+                                <span style="color: var(--danger); font-weight: 700;">■ Pengeluaran</span>
+                            </div>
+                        </div>
+                        <div id="monthlyChartContainer" class="chart-bars"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Notifikasi Aktivitas Penting Terbaru</h2>
+                        </div>
+                        <div id="notificationsList" style="display: flex; flex-direction: column; gap: 10px;">
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Memuat notifikasi...</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../assets/js/admin/dashboard.js"></script>
+</body>
+</html>
