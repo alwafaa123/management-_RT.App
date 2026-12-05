@@ -131,10 +131,17 @@
             clearAlert('loginAlert');
             btnSubmit.disabled = true;
             btnSubmit.textContent = 'Memverifikasi...';
+            const controller = new AbortController();
+            let requestTimedOut = false;
+            const timeoutId = setTimeout(() => {
+                requestTimedOut = true;
+                controller.abort();
+            }, 15000);
 
             try {
                 const res = await apiRequest('/auth/login', {
                     method: 'POST',
+                    signal: controller.signal,
                     body: {
                         email: document.getElementById('email').value.trim(),
                         password: document.getElementById('password').value,
@@ -154,9 +161,14 @@
                     }
                 }, 320);
             } catch (err) {
-                showAlert('loginAlert', err.message, 'danger');
+                const message = requestTimedOut
+                    ? 'Server tidak merespons dalam 15 detik. Pastikan backend Laravel dan database berjalan, lalu coba lagi.'
+                    : err.message;
+                showAlert('loginAlert', message, 'danger');
                 btnSubmit.disabled = false;
                 btnSubmit.textContent = 'Login';
+            } finally {
+                clearTimeout(timeoutId);
             }
         });
     </script>

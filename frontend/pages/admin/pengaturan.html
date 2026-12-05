@@ -56,7 +56,7 @@
                                 class="form-control setting-input"
                                 data-key="${Formatter.escapeHtml(s.setting_key)}"
                                 value="${Formatter.escapeHtml(s.setting_value || '')}"
-                                ${isLocked ? 'readonly style="background:#f1f5f9;"' : ''}
+                                ${isLocked ? 'readonly' : ''}
                             >
                             ${isLocked ? '<p class="form-hint">Dikunci oleh kebijakan bisnis MVP: Wajib Full & Exact Payment.</p>' : ''}
                         </div>

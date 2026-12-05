@@ -223,6 +223,18 @@
     box-shadow: 0 0 14px rgba(0, 245, 160, 0.35);
 }
 
+.form-control[readonly] {
+    background-color: var(--bg-muted);
+    border-color: rgba(148, 163, 184, 0.4);
+    color: var(--text-main);
+    cursor: text;
+}
+
+.form-control[readonly]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 14px rgba(0, 245, 160, 0.35);
+}
+
 select.form-control option {
     background-color: #0b131c;
     color: #f1f5f9;

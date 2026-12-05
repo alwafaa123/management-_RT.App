@@ -39,11 +39,17 @@
        ]);
    })
    ```
-4. Jalankan migrasi dan *seeder* awal (untuk membuat akun Ketua RT & Bendahara beserta 7 kategori aspirasi dan kategori buku kas):
+4. Pilih satu cara inisialisasi database:
+
+   - Untuk database baru yang masih kosong dan akan dikelola oleh migrasi Laravel, jalankan:
    ```bash
    php artisan key:generate
-   php artisan migrate:fresh --seed
+   php artisan migrate --seed
    ```
+   - Untuk database yang sudah berisi data, buat backup terlebih dahulu lalu jalankan `php artisan migrate --force` untuk menerapkan migrasi yang belum dijalankan.
+   - Jangan jalankan `php artisan migrate:fresh` pada database berisi data karena perintah tersebut menghapus semua tabel lalu membuat ulang skema. Jangan mencampur impor skema SQL lengkap dengan migrasi Laravel pada database yang sama.
+
+   Seeder awal membuat akun Ketua RT & Bendahara beserta kategori aspirasi dan kategori buku kas.
 5. Jalankan server API Laravel:
    ```bash
    php artisan serve --host=127.0.0.1 --port=8000
