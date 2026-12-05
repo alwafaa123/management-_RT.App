@@ -82,9 +82,12 @@ Route::middleware(['auth:sanctum', 'active.account'])->group(function () {
         Route::patch('/payment-verifications/{payment}/reject', [PaymentVerificationController::class, 'reject']);
 
         // 5. Manajemen Buku Kas RT
+        Route::get('/cash-transactions/trash', [CashTransactionController::class, 'trash']);
         Route::get('/cash-transactions', [CashTransactionController::class, 'index']);
         Route::post('/cash-transactions', [CashTransactionController::class, 'store']);
-        Route::patch('/cash-transactions/{cashTransaction}/void', [CashTransactionController::class, 'voidTransaction']);
+        Route::patch('/cash-transactions/{cashTransactionId}/void', [CashTransactionController::class, 'voidTransaction']);
+        Route::delete('/cash-transactions/{cashTransaction}', [CashTransactionController::class, 'destroy']);
+        Route::patch('/cash-transactions/{cashTransactionId}/restore', [CashTransactionController::class, 'restore']);
 
         // 6. Manajemen Aspirasi Masyarakat
         Route::get('/aspirations', [AspirationManagementController::class, 'index']);

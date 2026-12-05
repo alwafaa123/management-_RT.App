@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CashTransaction extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'cash_transactions';
 
@@ -43,6 +44,7 @@ class CashTransaction extends Model
             'amount' => 'decimal:2',
             'attachment_file_size' => 'integer',
             'voided_at' => 'datetime',
+            'deleted_at' => 'datetime',
         ];
     }
 

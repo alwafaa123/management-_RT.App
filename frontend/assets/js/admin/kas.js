@@ -26,6 +26,9 @@ const categorySelect = document.getElementById('category_id');
 const attachmentInput = document.getElementById('attachment');
 const attachmentLabel = document.getElementById('attachmentLabel');
 const tbody = document.getElementById('cashTableBody');
+const trashToggle = document.getElementById('toggleCashTrash');
+const trashInfo = document.getElementById('cashTrashInfo');
+let showingTrash = false;
 
 document.getElementById('transaction_date').valueAsDate = new Date();
 
@@ -48,21 +51,30 @@ syncCategoryOptions();
 
 document.getElementById('filterType')?.addEventListener('change', () => loadCashTransactions());
 
+trashToggle.addEventListener('click', () => {
+    showingTrash = !showingTrash;
+    trashToggle.textContent = showingTrash ? 'Kembali ke Buku Kas' : 'Lihat Sampah';
+    document.getElementById('filterType').hidden = showingTrash;
+    trashInfo.style.display = showingTrash ? 'block' : 'none';
+    loadCashTransactions();
+});
+
 async function loadCashTransactions() {
     const filterType = document.getElementById('filterType').value;
     const query = filterType ? `?transaction_type=${filterType}` : '';
 
     try {
-        const res = await apiRequest(`/admin/cash-transactions${query}`);
-        const summary = res.summary;
+        const res = await apiRequest(showingTrash ? '/admin/cash-transactions/trash' : `/admin/cash-transactions${query}`);
         const items = res.data.data || [];
 
-        document.getElementById('kasCurrentBalance').textContent = Formatter.rupiah(summary.current_balance);
-        document.getElementById('kasTotalIncome').textContent = Formatter.rupiah(summary.total_income_all_time);
-        document.getElementById('kasTotalExpense').textContent = Formatter.rupiah(summary.total_expense_all_time);
+        if (res.summary) {
+            document.getElementById('kasCurrentBalance').textContent = Formatter.rupiah(res.summary.current_balance);
+            document.getElementById('kasTotalIncome').textContent = Formatter.rupiah(res.summary.total_income_all_time);
+            document.getElementById('kasTotalExpense').textContent = Formatter.rupiah(res.summary.total_expense_all_time);
+        }
 
         if (!items.length) {
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Belum ada transaksi kas.</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">${showingTrash ? 'Sampah kosong. Semua transaksi masih aman.' : 'Belum ada transaksi kas.'}</td></tr>`;
             return;
         }
 
@@ -72,11 +84,22 @@ async function loadCashTransactions() {
             const sign = isIncome ? '+' : '-';
 
             let actionBtns = '';
-            if (tx.attachment_file_path) {
+            if (tx.attachment_file_path && !showingTrash) {
                 actionBtns += `<button class="btn btn-outline btn-sm" data-view-proof="${tx.id}">Lihat Bukti</button> `;
             }
-            if (tx.source_type !== 'dues_payment' && tx.status === 'posted') {
-                actionBtns += `<button class="btn btn-danger btn-sm" data-void-id="${tx.id}">Void</button>`;
+            if (showingTrash) {
+                if (tx.status === 'posted') {
+                    actionBtns += `<button class="btn btn-danger btn-sm" data-void-id="${tx.id}">Void</button> `;
+                }
+                actionBtns += `<button class="btn btn-primary btn-sm" data-restore-id="${tx.id}">Pulihkan</button>`;
+            } else if (tx.source_type === 'manual_income' || tx.source_type === 'manual_expense') {
+                actionBtns += `<button class="btn btn-danger btn-sm" data-delete-id="${tx.id}">Pindahkan ke Sampah</button> `;
+                if (tx.status === 'posted') {
+                    actionBtns += `<button class="btn btn-danger btn-sm" data-void-id="${tx.id}">Void</button>`;
+                }
+            }
+            if (tx.status === 'voided') {
+                actionBtns += `<br><small style="color:var(--danger);">Void: ${Formatter.escapeHtml(tx.voided_reason || 'Tanpa keterangan')}</small>`;
             }
 
             return `
@@ -84,6 +107,7 @@ async function loadCashTransactions() {
                     <td>
                         <strong>${Formatter.date(tx.transaction_date)}</strong><br>
                         <small style="color:var(--text-muted);">${Formatter.escapeHtml(tx.reference_number)}</small>
+                        ${showingTrash ? `<br><small style="color:var(--text-muted);">Dihapus ${Formatter.date(tx.deleted_at)}</small>` : ''}
                     </td>
                     <td>
                         <strong>${Formatter.escapeHtml(tx.title)}</strong><br>
@@ -150,7 +174,7 @@ tbody.addEventListener('click', async (e) => {
 
     const voidBtn = e.target.closest('button[data-void-id]');
     if (voidBtn) {
-        const reason = prompt('Masukkan alasan pembatalan (void) transaksi kas manual ini:');
+        const reason = prompt(`Masukkan alasan pembatalan (void) transaksi kas manual${showingTrash ? ' di Sampah' : ''} ini:`);
         if (!reason) return;
         try {
             const res = await apiRequest(`/admin/cash-transactions/${voidBtn.dataset.voidId}/void`, {
@@ -158,6 +182,31 @@ tbody.addEventListener('click', async (e) => {
                 body: { voided_reason: reason },
             });
             showAlert('kasAlert', res.message, 'warning');
+            loadCashTransactions();
+        } catch (err) {
+            showAlert('kasAlert', err.message, 'danger');
+        }
+        return;
+    }
+
+    const deleteBtn = e.target.closest('button[data-delete-id]');
+    if (deleteBtn) {
+        if (!confirm('Pindahkan transaksi ini ke Sampah? Saldo kas akan disesuaikan dan transaksi dapat dipulihkan kapan saja.')) return;
+        try {
+            const res = await apiRequest(`/admin/cash-transactions/${deleteBtn.dataset.deleteId}`, { method: 'DELETE' });
+            showAlert('kasAlert', res.message, 'success');
+            loadCashTransactions();
+        } catch (err) {
+            showAlert('kasAlert', err.message, 'danger');
+        }
+        return;
+    }
+
+    const restoreBtn = e.target.closest('button[data-restore-id]');
+    if (restoreBtn) {
+        try {
+            const res = await apiRequest(`/admin/cash-transactions/${restoreBtn.dataset.restoreId}/restore`, { method: 'PATCH' });
+            showAlert('kasAlert', res.message, 'success');
             loadCashTransactions();
         } catch (err) {
             showAlert('kasAlert', err.message, 'danger');

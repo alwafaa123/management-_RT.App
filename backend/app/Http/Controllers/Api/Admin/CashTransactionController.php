@@ -61,6 +61,28 @@ class CashTransactionController extends Controller
     }
 
     /**
+     * Menampilkan transaksi manual yang dipindahkan ke sampah dan masih dapat dipulihkan.
+     */
+    public function trash(Request $request): JsonResponse
+    {
+        $transactions = CashTransaction::onlyTrashed()
+            ->whereIn('source_type', ['manual_income', 'manual_expense'])
+            ->whereNull('settlement_id')
+            ->with([
+                'category:id,name,type,code',
+                'creator:id,name,admin_title',
+            ])
+            ->orderByDesc('deleted_at')
+            ->paginate($request->integer('per_page', 20));
+
+        return response()->json([
+            'status' => 'success',
+            'summary' => $this->cashBookService->getBalanceSummary(),
+            'data' => $transactions,
+        ]);
+    }
+
+    /**
      * Menambahkan transaksi kas manual (Pemasukan non-iuran atau Pengeluaran kas RT).
      * Aturan:
      * 1. Kategori INC_DUES (is_system_locked = true) TIDAK BOLEH dipilih secara manual (mencegah double counting).
@@ -161,11 +183,12 @@ class CashTransactionController extends Controller
      * Membatalkan (void) transaksi kas manual dengan alasan yang jelas tanpa menghapus jejak histori.
      * Transaksi yang berasal dari pembayaran iuran warga yang sudah berkwitansi (dues_payment) TIDAK BOLEH di-void sembarangan.
      */
-    public function voidTransaction(Request $request, CashTransaction $cashTransaction): JsonResponse
+    public function voidTransaction(Request $request, int $cashTransactionId): JsonResponse
     {
         $validated = $request->validate([
             'voided_reason' => ['required', 'string', 'min:5', 'max:500'],
         ]);
+        $cashTransaction = CashTransaction::withTrashed()->findOrFail($cashTransactionId);
 
         if ($cashTransaction->source_type === 'dues_payment' || $cashTransaction->settlement_id !== null) {
             return response()->json([
@@ -202,10 +225,110 @@ class CashTransactionController extends Controller
 
             return response()->json([
                 'status' => 'success',
-                'message' => 'Transaksi kas manual berhasil dibatalkan (void) dan saldo kas telah disesuaikan.',
+                'message' => 'Transaksi kas berhasil dibatalkan (void).' . ($cashTransaction->trashed()
+                    ? ' Transaksi tetap berada di Sampah.'
+                    : ' Saldo kas telah disesuaikan.'),
                 'data' => $cashTransaction,
                 'summary' => $this->cashBookService->getBalanceSummary(),
             ]);
         });
+    }
+
+    /**
+     * Memindahkan transaksi manual ke sampah tanpa menghapus jejak dan lampirannya secara permanen.
+     */
+    public function destroy(Request $request, CashTransaction $cashTransaction): JsonResponse
+    {
+        if (!$this->isManualTransaction($cashTransaction)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Hanya transaksi kas manual yang dapat dipindahkan ke sampah. Transaksi iuran dan penyesuaian kas tetap terlindungi.',
+            ], 422);
+        }
+
+        if ($cashTransaction->reversalEntry()->exists()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Transaksi ini sudah memiliki penyesuaian pembalik dan tidak dapat dipindahkan ke sampah.',
+            ], 422);
+        }
+
+        return DB::transaction(function () use ($request, $cashTransaction) {
+            $oldValues = [
+                'status' => $cashTransaction->status,
+                'deleted_at' => null,
+            ];
+
+            $cashTransaction->update(['updated_by' => $request->user()->id]);
+            $cashTransaction->delete();
+
+            AuditLogService::record(
+                action: 'cash_transaction.trashed',
+                auditableType: 'cash_transactions',
+                auditableId: $cashTransaction->id,
+                description: "Admin memindahkan transaksi kas manual {$cashTransaction->reference_number} ke sampah.",
+                oldValues: $oldValues,
+                newValues: ['status' => $cashTransaction->status, 'deleted_at' => $cashTransaction->deleted_at],
+                request: $request
+            );
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Transaksi dipindahkan ke sampah dan saldo kas telah disesuaikan. Anda dapat memulihkannya kapan saja.',
+                'summary' => $this->cashBookService->getBalanceSummary(),
+            ]);
+        });
+    }
+
+    /**
+     * Memulihkan transaksi manual yang sebelumnya dipindahkan ke sampah.
+     */
+    public function restore(Request $request, int $cashTransactionId): JsonResponse
+    {
+        $cashTransaction = CashTransaction::withTrashed()->findOrFail($cashTransactionId);
+
+        if (!$cashTransaction->trashed()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Transaksi ini tidak berada di sampah.',
+            ], 422);
+        }
+
+        if (!$this->isManualTransaction($cashTransaction)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Hanya transaksi kas manual yang dapat dipulihkan melalui fitur ini.',
+            ], 422);
+        }
+
+        return DB::transaction(function () use ($request, $cashTransaction) {
+            $deletedAt = $cashTransaction->deleted_at;
+            $cashTransaction->updated_by = $request->user()->id;
+            $cashTransaction->restore();
+
+            AuditLogService::record(
+                action: 'cash_transaction.restored',
+                auditableType: 'cash_transactions',
+                auditableId: $cashTransaction->id,
+                description: "Admin memulihkan transaksi kas manual {$cashTransaction->reference_number} dari sampah.",
+                oldValues: ['deleted_at' => $deletedAt],
+                newValues: ['deleted_at' => null, 'status' => $cashTransaction->status],
+                request: $request
+            );
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Transaksi berhasil dipulihkan.' . ($cashTransaction->status === 'posted' ? ' Saldo kas telah diperbarui.' : ''),
+                'data' => $cashTransaction->load('category:id,name,type'),
+                'summary' => $this->cashBookService->getBalanceSummary(),
+            ]);
+        });
+    }
+
+    private function isManualTransaction(CashTransaction $cashTransaction): bool
+    {
+        return in_array($cashTransaction->source_type, ['manual_income', 'manual_expense'], true)
+            && $cashTransaction->settlement_id === null
+            && $cashTransaction->reversal_of_transaction_id === null;
     }
 }
