@@ -38,7 +38,7 @@ export async function apiRequest(endpoint, options = {}) {
     });
   } catch (networkErr) {
     throw new Error(
-      'Gagal terhubung ke server Backend Laravel (http://127.0.0.1:8000). Pastikan Anda sudah menjalankan "php artisan serve" di terminal.',
+      'Gagal terhubung ke server. Periksa koneksi Anda lalu coba lagi.',
     );
   }
 

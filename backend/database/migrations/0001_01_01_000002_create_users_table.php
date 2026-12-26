@@ -11,7 +11,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('household_id')->nullable()->constrained('households')->restrictOnDelete()->cascadeOnUpdate();
+            $table->foreignId('household_id')->nullable()->constrained('households')->restrictOnDelete();
             $table->unsignedBigInteger('invitation_code_id')->nullable();
             $table->string('name', 150);
             $table->string('email', 150)->unique('uk_users_email');

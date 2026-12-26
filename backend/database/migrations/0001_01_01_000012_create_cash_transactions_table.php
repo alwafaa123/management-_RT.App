@@ -15,8 +15,8 @@ return new class extends Migration
             $table->unsignedBigInteger('category_id');
             $table->enum('transaction_type', ['income', 'expense']);
             $table->enum('source_type', ['dues_payment', 'manual_income', 'manual_expense', 'reversal_adjustment']);
-            $table->foreignId('settlement_id')->nullable()->unique('uk_cash_transactions_settlement')->constrained('dues_bill_settlements')->restrictOnDelete()->cascadeOnUpdate();
-            $table->foreignId('reversal_of_transaction_id')->nullable()->constrained('cash_transactions')->restrictOnDelete()->cascadeOnUpdate();
+            $table->foreignId('settlement_id')->nullable()->unique('uk_cash_transactions_settlement')->constrained('dues_bill_settlements')->restrictOnDelete();
+            $table->foreignId('reversal_of_transaction_id')->nullable()->constrained('cash_transactions')->restrictOnDelete();
             $table->date('transaction_date');
             $table->decimal('amount', 15, 2);
             $table->string('title', 200);
@@ -37,8 +37,7 @@ return new class extends Migration
             $table->foreign(['category_id', 'transaction_type'], 'fk_cash_transactions_category_type_pair')
                   ->references(['id', 'type'])
                   ->on('cash_transaction_categories')
-                  ->restrictOnDelete()
-                  ->cascadeOnUpdate();
+                  ->restrictOnDelete();
 
             $table->index(['transaction_date', 'transaction_type', 'status'], 'idx_cash_transactions_date_type_status');
         });

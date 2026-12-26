@@ -1,0 +1,19 @@
+{
+	auto_https off
+	admin off
+}
+
+:{$PORT:8080} {
+	encode gzip
+
+	@backend path /api/* /up
+	handle @backend {
+		root * /app/backend/public
+		php_server
+	}
+
+	handle {
+		root * /app/frontend
+		file_server
+	}
+}
